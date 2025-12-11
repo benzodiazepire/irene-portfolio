@@ -1,0 +1,902 @@
+/* ============================================
+   IRENE GAMBUZZI - PORTFOLIO CSS
+   Versione migliorata e organizzata
+   ============================================ */
+
+/* ===========================================
+   1. VARIABILI E SETUP (Design System)
+   =========================================== */
+:root {
+    /* Palette Pastello Brutalista */
+    --bg-color: #F8F4E9; /* Un bianco più caldo, quasi crema */
+    --text-color: #1a1a1a;
+    
+    /* ✅ NUOVO: Palette anni '70 */
+    --accent-orange: #E85D04; /* Arancione bruciato */
+    --accent-green: #083C2F;  /* Verde foresta intenso */
+    --accent-yellow: #FAA307; /* Giallo ocra/senape */
+    --accent-brown: #6A4C3C;  /* Marrone caldo */
+    --accent-pink-70s: #E07A5F; /* Rosa salmone/corallo anni '70 */
+    
+    /* ✅ NUOVO: Verde Matrix per la pagina Info */
+    --accent-green-matrix: #00FF41;
+    
+    /* Tipografia */
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+    
+    /* ✅ NUOVO: Variabili per spacing consistente */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 2rem;
+    --spacing-lg: 4rem;
+    --spacing-xl: 8rem;
+    
+    /* ✅ NUOVO: Transizioni consistenti */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.6s ease;
+}
+
+/* ===========================================
+   2. RESET E BASELINE
+   =========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+}
+
+/* ✅ MIGLIORAMENTO: Cursore nascosto SOLO su desktop */
+@media (hover: hover) and (pointer: fine) {
+    body {
+        cursor: none;
+    }
+}
+
+/* ✅ CORREZIONE: Forza la scomparsa del cursore di sistema sugli elementi cliccabili */
+/* Errore corretto: la sintassi @media non può essere nidificata nel CSS standard */
+@media (hover: hover) and (pointer: fine) {
+    a, button, .project-item, input, textarea {
+        cursor: none;
+    }
+}
+
+/* ===========================================
+   3. CURSORE PERSONALIZZATO
+   =========================================== */
+.cursor {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--text-color);
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: difference;
+    transition: background-color var(--transition-normal), opacity var(--transition-normal);
+}
+
+/* ✅ CORREZIONE: Uso della variabile corretta --accent-pink-70s */
+.cursor.active {
+    background-color: var(--accent-pink-70s); 
+}
+
+/* ✅ MIGLIORAMENTO: Nascondi cursore su mobile/tablet */
+@media (hover: none) or (pointer: coarse) {
+    .cursor {
+        display: none !important;
+    }
+}
+
+/* ===========================================
+   4. NAVIGAZIONE
+   =========================================== */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-md);
+    background-color: rgba(253, 251, 247, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: color var(--transition-normal);
+}
+
+.logo:hover {
+    color: var(--accent-orange);
+}
+
+/* ✅ MIGLIORAMENTO: Struttura nav coerente */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color var(--transition-normal);
+    position: relative;
+}
+
+.nav-links a:hover {
+    color: var(--accent-orange);
+}
+
+/* ✅ MIGLIORAMENTO: Indicatore pagina attuale */
+.nav-links a.current {
+    font-weight: 700; /* Più bold per il nuovo font */
+    color: var(--accent-orange);
+}
+
+/* ✅ NUOVO: Underline animato sui link nav */
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--accent-orange);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--transition-normal);
+}
+
+.nav-links a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* ✅ MIGLIORAMENTO: Focus states per accessibilità */
+.nav-links a:focus,
+.logo:focus,
+.project-item:focus {
+    outline: 2px solid var(--accent-orange);
+    outline-offset: 4px;
+}
+
+/* ===========================================
+   5. HERO SECTION (HOME)
+   =========================================== */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-text-container {
+    text-align: center;
+    z-index: 20;
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 10vw, 12rem);
+    line-height: 0.85;
+    font-weight: 800;
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    will-change: transform, opacity;
+}
+
+.line {
+    display: block;
+}
+
+/* ✅ NUOVO: Stile per le lettere animate nel titolo */
+.char {
+    display: inline-block; /* Necessario per le animazioni */
+    position: relative;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ✅ NUOVO: Classe per mixare i font nel titolo */
+.line.font-sans {
+    font-family: var(--font-body);
+}
+
+.hero-subtitle {
+    margin-top: var(--spacing-md);
+    font-size: clamp(0.9rem, 1.2vw, 1.2rem);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    will-change: opacity, transform;
+}
+
+/* ===========================================
+   6. BLOB ASTRATTI (HOME)
+   =========================================== */
+.blob {
+    position: absolute;
+    z-index: 1;
+    will-change: transform;
+    mix-blend-mode: multiply; 
+    transition: background-color var(--transition-normal);
+    top: 0;
+    left: 0;
+}
+
+.blob-1 {
+    width: 22vw;
+    height: 22vw;
+    border-radius: 45% 55% 60% 40% / 70% 30% 70% 30%; 
+    background-color: var(--accent-orange);
+}
+
+.blob-2 {
+    width: 15vw;
+    height: 15vw;
+    background-color: var(--accent-green);
+    border-radius: 80% 20% 80% 20% / 20% 80% 20% 80%; 
+}
+
+.blob-3 {
+    width: 19vw;
+    height: 19vw;
+    border-radius: 50%; 
+    background-color: var(--accent-yellow);
+}
+
+.blob-4 {
+    width: 12vw;
+    height: 12vw;
+    border-radius: 30% 70% 30% 70% / 40% 60% 40% 60%; 
+    background-color: var(--accent-brown);
+}
+
+.blob-5 {
+    width: 17vw;
+    height: 17vw;
+    border-radius: 60% 40% 30% 70% / 70% 30% 70% 30%; 
+    background-color: var(--accent-pink-70s); 
+    opacity: 0.9; 
+}
+
+/* ===========================================
+   7. SEZIONE PROGETTI (HOME)
+   =========================================== */
+.work-gallery {
+    min-height: 100vh;
+    padding: var(--spacing-xl) var(--spacing-md);
+    background-color: var(--text-color);
+    color: var(--bg-color);
+}
+
+.section-header {
+    max-width: 1400px;
+    margin: 0 auto var(--spacing-lg);
+}
+
+.section-header h2 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 4rem);
+    margin-bottom: var(--spacing-sm);
+}
+
+.line-separator {
+    width: 100%;
+    height: 1px;
+    background-color: var(--accent-yellow);
+}
+
+/* ===========================================
+   8. GRIGLIA PROGETTI (HOME)
+   =========================================== */
+/* ✅ NUOVO: Stile per lo stack verticale dei progetti */
+.project-stack {
+    display: flex;
+    /* ✅ MODIFICA: Da colonna a riga per layout orizzontale */
+    flex-direction: row;
+    height: 100vh; /* Occupa tutta l'altezza della finestra */
+    margin: 0 auto;
+    border-top: 1px solid var(--accent-brown);
+}
+
+.project-item {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    /* ✅ MODIFICA: Padding e bordo adattati per layout orizzontale */
+    padding: var(--spacing-lg) var(--spacing-md);
+    border-right: 1px solid var(--accent-brown);
+    text-decoration: none;
+    /* ✅ NUOVO: Transizione fluida per la proprietà flex */
+    transition: flex 0.8s cubic-bezier(0.23, 1, 0.32, 1),
+                color 0.4s ease;
+    display: flex;
+    /* ✅ MODIFICA: Allineamento del contenuto */
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    flex: 1; /* Inizialmente tutti gli elementi hanno la stessa altezza */
+    will-change: flex;
+}
+
+.project-item:hover {
+    color: var(--text-color);
+}
+
+/* ✅ MODIFICA: Rimuove il bordo dall'ultimo elemento */
+.project-item:last-child {
+    border-right: none;
+}
+
+/* ✅ NUOVO: Stati di espansione e contrazione */
+.project-item.is-expanded {
+    flex: 8; /* L'elemento attivo occupa molto più spazio */
+    color: var(--bg-color); /* Testo chiaro sull'immagine */
+}
+
+.project-item.is-shrunk {
+    flex: 0.5; /* Gli elementi non attivi si rimpiccioliscono */
+    justify-content: flex-end; /* Allinea il testo in basso */
+}
+
+/* ✅ INNOVAZIONE: Stile per l'anteprima visuale del progetto */
+.project-visual {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transform: scale(1.1);
+    transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Il visual appare solo sull'elemento espanso */
+.project-item.is-expanded .project-visual {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Titolo e tipo devono stare sopra il visual */
+.project-item h3, .project-item p {
+    position: relative;
+    z-index: 1;
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.4s ease;
+}
+
+.project-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 4rem);
+    margin-bottom: var(--spacing-xs);
+    line-height: 1.1;
+    /* ✅ NUOVO: Transizione per la trasformazione del testo */
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    white-space: nowrap;
+}
+
+/* ✅ NUOVO: Ruota il testo negli elementi compressi */
+.project-item.is-shrunk .project-title {
+    transform-origin: bottom left;
+    transform: rotate(-90deg) translateY(100%) translateX(1em);
+    font-size: 1.5rem;
+}
+
+.project-type {
+    opacity: 0; /* Nascosto di default */
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transform: translateY(10px);
+}
+
+/* Il sottotitolo appare solo sull'elemento espanso */
+.project-item.is-expanded .project-type {
+    opacity: 0.8;
+    transform: translateY(0);
+}
+
+/* ===========================================
+   9. FOOTER
+   =========================================== */
+footer {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    padding: var(--spacing-md);
+    text-align: center;
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+/* ===========================================
+   10. PAGINA INFO - STILE MATRIX
+   =========================================== */
+
+/* Override body per pagina Matrix */
+.matrix-body-override {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+}
+/* ✅ NUOVO: Scanlines per effetto CRT */
+.matrix-body-override::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(
+        rgba(26, 26, 26, 0) 50%,
+        rgba(0, 0, 0, 0.25) 50%
+    );
+    background-size: 100% 4px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Override nav per pagina Matrix */
+.matrix-nav-override {
+    background-color: rgba(26, 26, 26, 0.95);
+}
+
+.matrix-nav-override .logo,
+.matrix-nav-override .nav-links a {
+    color: var(--bg-color);
+}
+
+.matrix-nav-override .nav-links a:hover {
+    color: var(--accent-green-matrix);
+}
+
+.matrix-nav-override .nav-links a::after {
+    background-color: var(--accent-green-matrix);
+}
+
+/* Cursore verde per pagina Matrix */
+.matrix-body-override .cursor {
+    background-color: var(--accent-green-matrix);
+    mix-blend-mode: exclusion;
+}
+
+.matrix-body-override .cursor.active {
+    background-color: var(--accent-green-matrix);
+}
+
+/* Titolo Matrix */
+.matrix-title {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-size: clamp(3rem, 8vw, 10rem);
+    line-height: 0.8;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+    color: var(--accent-green-matrix);
+    padding: 8rem 0 3rem;
+    text-align: center;
+    position: relative; 
+}
+
+/* ✅ NUOVO: Effetto Glitch per il titolo Matrix */
+@keyframes glitch {
+    2%, 64% { transform: translate(2px, 0) skew(0deg); }
+    4%, 60% { transform: translate(-2px, 0) skew(0deg); }
+    62% { transform: translate(0, 0) skew(5deg); }
+}
+
+.matrix-title::before,
+.matrix-title::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.matrix-title::before {
+    left: 2px;
+    text-shadow: -2px 0 var(--accent-green-matrix);
+    clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+    animation: glitch 2s infinite linear alternate-reverse;
+}
+
+.matrix-title::after {
+    left: -2px;
+    text-shadow: -2px 0 var(--accent-orange), 2px 2px var(--accent-green-matrix);
+    clip-path: polygon(0 50%, 100% 50%, 100% 100%, 0 100%);
+    animation: glitch 3s infinite linear alternate-reverse;
+}
+
+/* Contenitore Manifesto */
+.manifesto-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+.code-block {
+    padding: var(--spacing-md) 0;
+    border-bottom: 1px solid var(--accent-green-matrix);
+    margin-bottom: var(--spacing-md);
+    position: relative;
+    transition: transform var(--transition-slow);
+    will-change: transform, opacity;
+}
+
+.code-block:nth-child(odd) {
+    transform: translateX(-5%) skewX(-1deg);
+    padding-left: var(--spacing-md);
+}
+
+.code-block:nth-child(even) {
+    transform: translateX(5%) skewX(1deg);
+    text-align: right;
+    padding-right: var(--spacing-md);
+}
+
+.code-header {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    color: var(--accent-green-matrix);
+    margin-bottom: var(--spacing-xs);
+    text-transform: uppercase;
+}
+
+.code-text {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    font-family: var(--font-body);
+}
+
+.code-text strong {
+    color: var(--accent-green-matrix);
+}
+
+/* Background pioggia Matrix */
+.matrix-rain-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.matrix-char {
+    position: absolute;
+    font-family: var(--font-mono);
+    color: var(--accent-green-matrix);
+    font-size: 1.5rem;
+    opacity: 0;
+    text-shadow: 0 0 10px rgba(0, 255, 65, 0.7);
+}
+
+.content-wrapper {
+    position: relative;
+    z-index: 10;
+}
+
+/* ===========================================
+   ✅ INNOVAZIONE: BLOCCO SCELTA PILLOLA
+   =========================================== */
+.choice-block {
+    text-align: center;
+    padding: var(--spacing-xl) 0;
+    font-family: var(--font-mono);
+    color: var(--accent-green-matrix);
+    border-top: 1px solid var(--accent-green-matrix);
+    margin: var(--spacing-lg) auto 0;
+    max-width: 1000px;
+}
+
+.choice-text {
+    font-size: 1rem;
+    opacity: 0.8;
+    margin-bottom: var(--spacing-md);
+}
+
+.pills-container {
+    display: flex;
+    justify-content: center;
+    gap: var(--spacing-lg);
+    margin: var(--spacing-lg) 0;
+}
+
+.pill {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 2px solid;
+    background-color: transparent;
+    cursor: none; /* Il cursore personalizzato è già attivo */
+    transition: all var(--transition-fast);
+    position: relative;
+    overflow: hidden;
+}
+
+.pill span {
+    position: relative;
+    z-index: 2;
+}
+
+.red-pill {
+    color: #ff4141;
+    border-color: #ff4141;
+    animation: pulse 2s infinite;
+}
+
+.blue-pill {
+    color: #418dff;
+    border-color: #418dff;
+    animation: pulse 2.5s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 10px 0 rgba(255, 255, 255, 0); }
+    50% { box-shadow: 0 0 20px 5px var(--color, rgba(255, 255, 255, 0.3)); }
+    100% { box-shadow: 0 0 10px 0 rgba(255, 255, 255, 0); }
+}
+
+.red-pill { --color: #ff4141; }
+.blue-pill { --color: #418dff; }
+
+.pill:hover {
+    color: var(--text-color);
+    background-color: var(--color);
+    animation-play-state: paused; /* Ferma il pulse per l'effetto glitch */
+    animation: glitch 0.5s infinite; /* Attiva l'effetto glitch al passaggio del mouse */
+}
+
+/* ===========================================
+   11. PAGINA VISIONE
+   =========================================== */
+
+.visione-hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    /* ✅ MANTENUTO: Perspective sul container per la visualizzazione 3D */
+    perspective: 1000px; 
+}
+
+.technical-grid-container {
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 5%;
+    /* ✅ IMPORTANTE: Consente gli effetti 3D sui figli */
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.data-line {
+    font-family: var(--font-mono);
+    font-size: clamp(0.8rem, 1.5vw, 1.2rem);
+    line-height: 1.5;
+    color: var(--accent-yellow);
+    opacity: 0.8;
+    white-space: nowrap;
+    border-bottom: 1px solid rgba(150, 200, 255, 0.1);
+    padding: 10px 0;
+    will-change: transform, opacity;
+}
+
+.visione-content {
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    z-index: 10;
+    position: relative;
+    padding: var(--spacing-xl) 5%;
+}
+
+.visione-content h1,
+.visione-content h2 {
+    font-family: var(--font-display);
+    color: var(--accent-green);
+    font-size: clamp(2rem, 3vw, 3rem);
+    margin-bottom: var(--spacing-md);
+}
+
+.visione-content p {
+    max-width: 800px;
+    line-height: 1.8;
+}
+
+/* ✅ NUOVO: Stile per la sezione interattiva (Non usata nell'HTML fornito, ma mantenuta) */
+.character-builder {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: sticky; 
+    top: 0;
+}
+
+.character-display {
+    position: relative;
+    width: 400px; 
+    height: 700px; 
+}
+
+.character-display img {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    max-width: 100%;
+    height: auto;
+    transition: opacity 0.3s ease;
+}
+
+#character-head { top: 0; z-index: 3; }
+#character-top { top: 200px; z-index: 2; } 
+#character-bottom { top: 400px; z-index: 1; } 
+
+.character-controls {
+    position: absolute;
+    bottom: var(--spacing-lg);
+    display: flex;
+    gap: var(--spacing-lg);
+    text-align: center;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    color: var(--accent-brown);
+}
+
+.control-group span {
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    opacity: 0.7;
+}
+
+.control-group p {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-top: var(--spacing-xs);
+}
+
+/* ✅ NUOVO: Stile per la sezione manifesto (Non usata nell'HTML fornito, ma mantenuta) */
+.manifesto-content {
+    position: relative;
+    z-index: 10;
+    background-color: var(--bg-color);
+    padding: var(--spacing-xl) var(--spacing-md);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.manifesto-content h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: var(--spacing-md);
+    color: var(--accent-green);
+}
+
+.manifesto-content p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: var(--spacing-md);
+}
+
+
+/* ===========================================
+   12. RESPONSIVITÀ
+   =========================================== */
+@media (max-width: 900px) {
+    .hero-title {
+        font-size: clamp(3rem, 15vw, 8rem);
+    }
+    
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .project-item,
+    .project-item:nth-child(1),
+    .project-item:nth-child(3) {
+        grid-column: 1;
+        min-height: 50vh;
+    }
+    
+    .data-line {
+        font-size: clamp(0.7rem, 3.5vw, 1rem);
+        /* Permette al testo di andare a capo su schermi piccoli */
+        white-space: normal;
+    }
+}
+
+@media (max-width: 600px) {
+    nav {
+        padding: var(--spacing-sm);
+        flex-direction: column;
+        gap: var(--spacing-sm);
+    }
+    
+    .nav-links {
+        gap: var(--spacing-sm);
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .blob-1 {
+        width: 70vw;
+        height: 70vw;
+    }
+
+    .blob-2 {
+        width: 90vw;
+        height: 90vw;
+        /* Era 'right: -30%', riposizionato per centrare */
+        right: -50%; 
+        left: auto;
+    }
+    
+    .matrix-title {
+        padding-top: 10rem;
+    }
+    
+    /* Reset allineamento blocchi su mobile */
+    .code-block:nth-child(odd),
+    .code-block:nth-child(even) {
+        transform: none;
+        text-align: left;
+        padding-left: 0;
+        padding-right: 0;
+    }
+    
+    /* Regole per mobile non usate nell'HTML, ma mantenute per coerenza */
+    .character-display {
+        width: 80vw;
+        height: 120vw;
+    }
+    #character-top { top: 35%; }
+    #character-bottom { top: 65%; }
+
+    .character-controls {
+        flex-direction: column;
+        gap: var(--spacing-md);
+    }
+}

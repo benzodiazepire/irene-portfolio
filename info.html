@@ -1,0 +1,300 @@
+<!DOCTYPE html> 
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- ✅ MIGLIORAMENTO: Titolo coerente con il brand -->
+    <title>Info | Irene Gambuzzi - Graphic Designer</title>
+    <meta name="description" content="Chi è Irene Gambuzzi: formazione LABA, esperienza in Costa Crociere e NOS srl. Scopri il mio approccio al design grafico.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- ✅ Stessi font della home per coerenza -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Playfair+Display:wght@700;800&family=Space+Mono&display=swap" rel="stylesheet">
+
+    <!-- ✅ MIGLIORAMENTO: Tutti gli stili sono ora nel CSS principale -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<!-- ✅ La classe matrix-body-override applica lo stile scuro e attiva le animazioni JS -->
+<body class="matrix-body-override">
+
+    <div class="cursor" aria-hidden="true"></div>
+    
+    <!-- Background pioggia di codici -->
+    <div class="matrix-rain-bg" aria-hidden="true"></div>
+
+    <!-- ✅ MIGLIORAMENTO: Navigazione IDENTICA a tutte le altre pagine per coerenza -->
+    <header>
+        <!-- La classe matrix-nav-override viene applicata via JS per mantenere la struttura pulita -->
+        <nav role="navigation" aria-label="Menu principale">
+            <a href="index.html" class="logo">IG.</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#work">Progetti</a></li>
+                <li><a href="info.html" class="current">Info</a></li>
+                <li><a href="visione.html">Visione</a></li>
+                <li><a href="contatti.html">Contatti</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main class="content-wrapper">
+        
+        <!-- ✅ Il testo del titolo ora è in un attributo per l'effetto glitch CSS -->
+        <h1 class="matrix-title" data-text="I.G. DATA FILTER.">I.G. DATA FILTER.</h1>
+
+        <div class="manifesto-container">
+            
+            <article class="code-block" data-speed="2.5">
+                <h2 class="code-header">01 IL PROTOCOLLO DI DECRIPTAZIONE</h2>
+                <p class="code-text">
+                    La mia missione non è l'ordine imposto, ma la <strong>decodifica del caos</strong>. Là dove i dati sono rumore e le visioni sono frammenti, io intervengo per estrarre la <strong>chiave primaria</strong>: l'essenza visiva, pura e strutturata, che garantisce l'impatto e la coerenza del messaggio.
+                </p>
+            </article>
+            
+            <article class="code-block" data-speed="3.5">
+                <h2 class="code-header">02 LA MATRICE DI ESECUZIONE (110L)</h2>
+                <p class="code-text">
+                    La mia capacità di trasformazione è supportata da fondamenti non negoziabili. Dalla formazione <strong>LABA (110L)</strong>, ho acquisito il rigore teorico. Dalla post-produzione avanzata, ho ottenuto la <strong>precisione chirurgica</strong> dei software (Photoshop, InDesign). La tecnica non è un limite, ma il motore della rivoluzione.
+                </p>
+            </article>
+
+            <article class="code-block" data-speed="3.0">
+                <h2 class="code-header">03 RICONFIGURAZIONE ESPERIENZIALE</h2>
+                <p class="code-text">
+                    Il mio percorso è una sequenza di adattamenti rapidi: dal ruolo di Assistente Manager su <strong>Costa Crociere</strong> (fino a Ottobre 2024), ho imparato a gestire la complessità in contesti ad alta pressione. Oggi, come <strong>Graphic Designer presso NOS srl</strong>, applico questa adattabilità per definire nuove identità visive e strategie social, in continua evoluzione.
+                </p>
+            </article>
+            
+            <article class="code-block" data-speed="4.0" style="border-bottom: none;">
+                <h2 class="code-header">04 INSERIRE LA CHIAVE FINALE</h2>
+                <p class="code-text">
+                    Il mio valore finale non è il design, ma l'<strong>intenzione</strong>. Se cerchi chi non esegue, ma ridefinisce l'intera prospettiva, stai visualizzando il protocollo corretto. Acceso il sistema.
+                </p>
+            </article>
+        </div>
+
+        <!-- ✅ INNOVAZIONE: Scelta Pillola Rossa / Pillola Blu -->
+        <div class="choice-block">
+            <p class="choice-text">Questa è la tua ultima possibilità. Dopo non si torna indietro.</p>
+            <div class="pills-container">
+                <button class="pill red-pill" data-choice="truth">
+                    <span>Pillola Rossa</span> (La Verità)
+                </button>
+                <button class="pill blue-pill" data-choice="illusion">
+                    <span>Pillola Blu</span> (L'Illusione)
+                </button>
+            </div>
+            <p class="choice-text">Scegli saggiamente.</p>
+        </div>
+        
+    </main>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+    
+    <!-- Script principale (contiene già la logica per il cursore e le transizioni) -->
+    <script src="script.js"></script>
+    <!-- ✅ Script specifico per le animazioni di questa pagina -->
+    <script> 
+        gsap.registerPlugin(ScrollTrigger);
+        
+        // ANIMAZIONE PIOGGIA DI CODICI
+        const rainContainer = document.querySelector('.matrix-rain-bg');
+        
+        if (rainContainer) {
+            const numCharacters = 300;
+            const chars = "01*#-&^%@$!|/\\{[]}";
+
+            function createRain() {
+                for (let i = 0; i < numCharacters; i++) {
+                    const char = document.createElement('div');
+                    char.classList.add('matrix-char');
+                    char.innerText = chars[Math.floor(Math.random() * chars.length)];
+                    char.setAttribute('aria-hidden', 'true');
+                    
+                    gsap.set(char, {
+                        x: gsap.utils.random(0, window.innerWidth),
+                        y: gsap.utils.random(-window.innerHeight, 0),
+                        scale: gsap.utils.random(0.5, 1.5),
+                    });
+
+                    rainContainer.appendChild(char);
+                    
+                    gsap.to(char, {
+                        y: window.innerHeight * 2,
+                        opacity: gsap.utils.random(0.1, 0.8),
+                        duration: gsap.utils.random(4, 10),
+                        ease: "none",
+                        repeat: -1,
+                        delay: -gsap.utils.random(0, 10),
+                        onRepeat: function() {
+                            gsap.set(char, {
+                                y: gsap.utils.random(-window.innerHeight, 0),
+                                x: gsap.utils.random(0, window.innerWidth),
+                            });
+                            char.innerText = chars[Math.floor(Math.random() * chars.length)];
+                        }
+                    });
+                }
+            }
+            createRain();
+        }
+
+        /**
+         * ✅ INNOVAZIONE: Effetto di decodifica del testo all'entrata
+         */
+        const scrambleOnLoad = (element) => {
+            const originalText = element.textContent;
+            const chars = "!<>-_\\/[]{}—=+*^?#________";
+            let frame = 0;
+            const frameRate = 1; // ✅ Ultra veloce
+            const scrambleCycles = 2; // ✅ Cicli minimi per un effetto scattante
+
+            element.innerHTML = '';
+            originalText.split('').forEach(char => {
+                const span = document.createElement('span');
+                span.textContent = char;
+                span.dataset.originalChar = char;
+                element.appendChild(span);
+            });
+
+            const charSpans = Array.from(element.children);
+
+            const animate = () => {
+                let allDone = true;
+                charSpans.forEach((span, index) => {
+                    const step = Math.floor(frame / frameRate);
+                    if (step < scrambleCycles + index) {
+                        allDone = false;
+                        if (step >= index) {
+                            span.textContent = chars[Math.floor(Math.random() * chars.length)];
+                        } else {
+                            span.textContent = ''; // Appare in sequenza
+                        }
+                    } else {
+                        span.textContent = span.dataset.originalChar;
+                    }
+                });
+
+                frame++;
+                if (!allDone) requestAnimationFrame(animate);
+            };
+            
+            requestAnimationFrame(animate); // ✅ Rimosso il ritardo per un'esecuzione immediata
+        };
+
+        // PARALLASSE TITOLO
+        gsap.to(".matrix-title", {
+            y: -100,
+            ease: "none",
+            scrollTrigger: {
+                trigger: "main",
+                start: "top top",
+                end: "bottom top",
+                scrub: true,
+            }
+        });
+
+        // ANIMAZIONE ENTRATA TITOLO
+        gsap.from(".matrix-title", {
+            y: -50,
+            opacity: 0,
+            duration: 0.8,
+            ease: "power2.out",
+            delay: 0.2
+        });
+
+        // EFFETTO VOLO VIA PER I BLOCCHI
+        document.querySelectorAll(".code-block").forEach((block, index) => {
+            const randomX = gsap.utils.random(-600, 600, 50);
+            const randomRotation = gsap.utils.random(-45, 45);
+            const scrollSpeed = parseFloat(block.dataset.speed) || 1.5;
+            const codeText = block.querySelector('.code-text');
+
+            gsap.to(block, {
+                y: -(window.innerHeight * scrollSpeed),
+                x: randomX,
+                rotation: randomRotation,
+                opacity: 0,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: block,
+                    start: "top 20%",
+                    end: "bottom top",
+                    scrub: true,
+                }
+            });
+
+            // Entrata iniziale
+            gsap.from(block, { 
+                opacity: 0,
+                duration: 0.8,
+                delay: 0.8 + (index * 0.2),
+                onStart: () => {
+                    // Avvia l'animazione di decodifica quando il blocco appare
+                    if (codeText) {
+                        scrambleOnLoad(codeText);
+                    }
+                }
+            }); 
+        });
+
+        /**
+         * ✅ INNOVAZIONE: Logica Pillola Rossa / Pillola Blu
+         */
+        const mainContent = document.querySelector('main');
+
+        document.querySelectorAll('.pill').forEach(pill => {
+            pill.addEventListener('click', () => {
+                const choice = pill.dataset.choice;
+
+                if (choice === 'truth') {
+                    // ✅ NUOVO: Effetto "Rabbit Hole" per la Pillola Rossa
+                    gsap.to(mainContent, {
+                        scale: 0,
+                        rotation: -360,
+                        opacity: 0,
+                        duration: 1.5,
+                        ease: 'power4.in',
+                        onComplete: () => {
+                            window.location.href = 'contatti.html';
+                        }
+                    });
+                } else {
+                    // ✅ NUOVO: Effetto "Corruzione" per la Pillola Blu
+                    const allCodeTexts = document.querySelectorAll('.code-text');
+                    const allPills = document.querySelectorAll('.pill');
+
+                    // Rende i testi illeggibili in un loop infinito
+                    allCodeTexts.forEach(text => {
+                        const originalHTML = text.innerHTML; // Salva il testo originale con i tag
+                        setInterval(() => {
+                            const chars = "0101010101010101010101";
+                            let newText = '';
+                            for(let i = 0; i < text.textContent.length; i++) {
+                                newText += chars[Math.floor(Math.random() * chars.length)];
+                            }
+                            text.textContent = newText;
+                        }, 100);
+                    });
+
+                    // Disabilita i pulsanti
+                    allPills.forEach(p => {
+                        p.disabled = true;
+                        p.style.animation = 'none';
+                        p.style.opacity = '0.3';
+                    });
+                }
+            });
+        });
+    </script>
+    
+    <!-- Script principale -->
+    <script src="script.js"></script>
+</body>
+</html>

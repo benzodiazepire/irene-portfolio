@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="it" class="visione-page-lock">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Visione | Irene Gambuzzi - Graphic Designer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Playfair+Display:wght@700;800&family=Space+Mono&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* =========================================
+           STYLE SPECIFICO PER VISIONE (GAME MODE)
+           ========================================= */
+        
+        /* Blocca lo scroll per questa pagina per evitare che la bambola "scappi" */
+        body.visione-page-lock {
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg-color);
+        }
+
+        /* Container principale centrato */
+        .game-interface {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            padding-top: 60px; /* Spazio per l'header */
+        }
+
+        /* Area della Bambola - INGRANDITA */
+        .character-stage {
+            position: relative;
+            width: 55vh; /* Ingrandito */
+            height: 75vh; /* Ingrandito */
+            max-width: 500px;
+            z-index: 10;
+        }
+
+        /* Immagini (Base e Vestiti) */
+        .character-stage img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            will-change: transform, opacity;
+        }
+
+        /* Z-INDEX LAYERS */
+        .base-body { z-index: 5; }
+        .layer-bottom { z-index: 10; } 
+        .layer-top { z-index: 15; }    
+
+        /* =========================================
+           EFFETTO CAROSELLO (GHOST PREVIEW)
+           ========================================= */
+        
+        .outfit-part {
+            opacity: 0;
+            transform: scale(0.8);
+            pointer-events: none; /* Non cliccabili */
+        }
+
+        /* Item Attivo: Centrale e visibile */
+        .outfit-part.is-active {
+            opacity: 1;
+            transform: translateX(0) scale(1);
+            z-index: 20; 
+        }
+
+        /* Item Precedente: Spostato a sinistra, semitrasparente */
+        .outfit-part.is-prev {
+            opacity: 0.3;
+            transform: translateX(-60%) scale(0.8);
+            filter: grayscale(100%);
+        }
+
+        /* Item Successivo: Spostato a destra, semitrasparente */
+        .outfit-part.is-next {
+            opacity: 0.3;
+            transform: translateX(60%) scale(0.8);
+            filter: grayscale(100%);
+        }
+
+        /* =========================================
+           CONTROLLI VIDEOGIOCO (FRECCE)
+           ========================================= */
+        
+        .controls-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 50; 
+            pointer-events: none; 
+        }
+
+        .control-row {
+            position: absolute;
+            /* Larghezza che eccede la bambola per posizionare le frecce esternamente */
+            width: 140%; 
+            left: -20%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            pointer-events: auto; /* Permette il click sui bottoni */
+        }
+
+        /* Posizionamento verticale delle righe di controllo */
+        .row-top { top: 30%; }    /* Altezza Petto */
+        .row-bottom { top: 58%; } /* Altezza Fianchi */
+
+        .game-btn {
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid var(--text-color);
+            color: var(--text-color);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-family: var(--font-mono);
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 0 var(--text-color); /* Effetto bottone fisico */
+        }
+
+        .game-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 var(--text-color);
+        }
+
+        .game-btn:hover {
+            background-color: var(--accent-orange);
+            color: white;
+            border-color: var(--accent-orange);
+            box-shadow: 0 4px 0 #5a3e30;
+        }
+
+        /* =========================================
+           RESPONSIVE
+           ========================================= */
+        @media (max-width: 768px) {
+            .character-stage {
+                width: 80vw;
+                height: 55vh;
+            }
+            
+            .control-row {
+                width: 110%; 
+                left: -5%;
+            }
+
+            .game-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body class="visione-page-lock">
+
+    <div class="cursor" aria-hidden="true"></div>
+
+    <header>
+        <nav role="navigation" aria-label="Menu principale">
+            <a href="index.html" class="logo">IG.</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#work">Progetti</a></li>
+                <li><a href="info.html">Info</a></li>
+                <li><a href="visione.html" class="current">Visione</a></li>
+                <li><a href="contatti.html">Contatti</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="game-interface">
+        
+        <div class="character-stage">
+            
+            <div class="controls-layer">
+                <div class="control-row row-top" data-target="top">
+                    <button class="game-btn prev" aria-label="Top Precedente">&lt;</button>
+                    <button class="game-btn next" aria-label="Top Successivo">&gt;</button>
+                </div>
+
+                <div class="control-row row-bottom" data-target="bottom">
+                    <button class="game-btn prev" aria-label="Bottom Precedente">&lt;</button>
+                    <button class="game-btn next" aria-label="Bottom Successivo">&gt;</button>
+                </div>
+            </div>
+
+            <img src="assets/bambola/bambola-base.png" alt="Base Corpo" class="base-body">
+
+            <div id="group-bottom">
+                <img src="assets/bambola/bottom-1.png" class="outfit-part layer-bottom" data-index="0">
+                <img src="assets/bambola/bottom-2.png" class="outfit-part layer-bottom" data-index="1">
+                <img src="assets/bambola/bottom-3.png" class="outfit-part layer-bottom" data-index="2">
+                <img src="assets/bambola/bottom-4.png" class="outfit-part layer-bottom" data-index="3">
+                <img src="assets/bambola/bottom-5.png" class="outfit-part layer-bottom" data-index="4">
+            </div>
+
+            <div id="group-top">
+                <img src="assets/bambola/top-1.png" class="outfit-part layer-top" data-index="0">
+                <img src="assets/bambola/top-2.png" class="outfit-part layer-top" data-index="1">
+                <img src="assets/bambola/top-3.png" class="outfit-part layer-top" data-index="2">
+                <img src="assets/bambola/top-4.png" class="outfit-part layer-top" data-index="3">
+                <img src="assets/bambola/top-5.png" class="outfit-part layer-top" data-index="4">
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="script.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Configurazione dei gruppi di vestiti
+            const groups = {
+                top: {
+                    elements: Array.from(document.querySelectorAll('#group-top .outfit-part')),
+                    currentIndex: 0
+                },
+                bottom: {
+                    elements: Array.from(document.querySelectorAll('#group-bottom .outfit-part')),
+                    currentIndex: 0
+                }
+            };
+
+            // Funzione per aggiornare le classi (Active, Prev, Next)
+            const updateCarousel = (groupName) => {
+                const group = groups[groupName];
+                const total = group.elements.length;
+                
+                group.elements.forEach((el, index) => {
+                    // Reset classi
+                    el.classList.remove('is-active', 'is-prev', 'is-next');
+                    
+                    // Calcolo indici circolari
+                    const prevIndex = (group.currentIndex - 1 + total) % total;
+                    const nextIndex = (group.currentIndex + 1) % total;
+
+                    if (index === group.currentIndex) {
+                        el.classList.add('is-active'); // Centrale, visibile 100%
+                    } else if (index === prevIndex) {
+                        el.classList.add('is-prev');   // A sinistra, fantasma
+                    } else if (index === nextIndex) {
+                        el.classList.add('is-next');   // A destra, fantasma
+                    }
+                });
+            };
+
+            // Inizializzazione al caricamento
+            updateCarousel('top');
+            updateCarousel('bottom');
+
+            // Gestione Click Pulsanti
+            document.querySelectorAll('.game-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const row = e.target.closest('.control-row');
+                    const targetGroup = row.dataset.target; // 'top' o 'bottom'
+                    const direction = e.target.classList.contains('next') ? 1 : -1;
+                    
+                    const group = groups[targetGroup];
+                    const total = group.elements.length;
+
+                    // Aggiorna indice (navigazione circolare)
+                    group.currentIndex = (group.currentIndex + direction + total) % total;
+
+                    // Aggiorna visualizzazione
+                    updateCarousel(targetGroup);
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>

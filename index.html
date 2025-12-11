@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- ✅ MIGLIORAMENTO SEO: Titolo ottimizzato -->
+    <title>Irene Gambuzzi | Graphic Designer & Creative Director Milano</title>
+    
+    <!-- ✅ MIGLIORAMENTO SEO: Meta description (importante per Google!) -->
+    <meta name="description" content="Irene Gambuzzi - Graphic Designer e Creative Director specializzata in brand identity, social media e design editoriale. Portfolio progetti creativi.">
+    
+    <!-- ✅ MIGLIORAMENTO SEO: Open Graph per condivisione social -->
+    <meta property="og:title" content="Irene Gambuzzi | Graphic Designer & Creative Director">
+    <meta property="og:description" content="Portfolio di design grafico, brand identity e progetti creativi">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tuosito.com">
+    <!-- Aggiungi un'immagine di anteprima per i social (1200x630px consigliato) -->
+    <meta property="og:image" content="https://tuosito.com/og-image.jpg">
+
+    <!-- ✅ MIGLIORAMENTO SEO: Twitter Card per condivisione su Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Irene Gambuzzi | Graphic Designer & Creative Director">
+    <meta name="twitter:description" content="Portfolio di design grafico, brand identity e progetti creativi">
+    <meta name="twitter:image" content="https://tuosito.com/og-image.jpg">
+    
+    <!-- ✅ MIGLIORAMENTO: Favicon (crea un file favicon.ico nella cartella root) -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Playfair+Display:wght@700;800&family=Space+Mono&display=swap" rel="stylesheet">
+
+    <!-- ✅ MIGLIORAMENTO PERFORMANCE: Pre-carica i font per evitare FOUT (Flash of Unstyled Text) -->
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Playfair+Display:wght@700;800&family=Space+Mono&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ✅ Il cursore personalizzato resta uguale -->
+    <div class="cursor" aria-hidden="true"></div>
+
+    <!-- ✅ MIGLIORAMENTO: Navigazione semantica con <header> e struttura coerente -->
+    <header>
+        <nav role="navigation" aria-label="Menu principale">
+            <!-- ✅ Logo come link alla home (migliore UX) -->
+            <a href="index.html" class="logo">IG.</a>
+            
+            <!-- ✅ MIGLIORAMENTO: Struttura coerente su TUTTE le pagine -->
+            <ul class="nav-links">
+                <li><a href="index.html" class="current">Home</a></li>
+                <li><a href="#work">Progetti</a></li>
+                <li><a href="info.html">Info</a></li>
+                <li><a href="visione.html">Visione</a></li>
+                <li><a href="contatti.html">Contatti</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ✅ MIGLIORAMENTO: Sezione hero con tag main per accessibilità -->
+    <main>
+        <section class="hero" aria-label="Presentazione">
+            <div class="blob blob-1" aria-hidden="true"></div>
+            <div class="blob blob-2" aria-hidden="true"></div>
+            <div class="blob blob-3" aria-hidden="true"></div>
+            <div class="blob blob-4" aria-hidden="true"></div>
+            <div class="blob blob-5" aria-hidden="true"></div>
+            <div class="blob blob-6" aria-hidden="true"></div>
+            <div class="blob blob-7" aria-hidden="true"></div>
+
+            <div class="hero-text-container">
+                <!-- ✅ H1 unico per SEO -->
+                <h1 class="hero-title" data-text-hover="CREATIVE LAB">
+                    <span class="line font-sans">IRENE</span>
+                    <span class="line">GAMBUZZI</span>
+                </h1>
+                <p class="hero-subtitle">GRAPHIC DESIGNER &amp;<br>CREATIVE DIRECTOR</p>
+            </div>
+        </section>
+
+        <!-- ✅ MIGLIORAMENTO: Section con aria-label per accessibilità -->
+        <section class="work-gallery" id="work" aria-label="Progetti selezionati">
+            <div class="section-header">
+                <h2>SELECTED WORKS</h2>
+                <div class="line-separator" aria-hidden="true"></div>
+            </div>
+            
+            <!-- ✅ NUOVO: Struttura a "stack" verticale per i progetti -->
+            <div class="project-stack">
+                <!-- ✅ MIGLIORAMENTO: Alt text più descrittivo se usi l'immagine -->
+                <!-- <img src="flower.png" alt="Decorazione floreale" class="central-axis-flower" aria-hidden="true"> -->
+                
+                <!-- ✅ Link progetti con aria-label per accessibilità -->
+                <a href="rebranding-globale.html" class="project-item" aria-label="Progetto: Rebranding Globale 2024" data-bg-image="path/to/your/rebranding-image.jpg">
+                    <div class="project-visual" aria-hidden="true"></div>
+                    <h3 class="project-title">Rebranding Globale - 2024</h3>
+                    <p class="project-type">Brand Identity | Strategy</p>
+                </a>
+
+                <a href="campagna-social.html" class="project-item" aria-label="Progetto: Campagna Social 2023" data-bg-image="path/to/your/social-campaign-image.jpg">
+                    <div class="project-visual" aria-hidden="true"></div>
+                    <h3 class="project-title">Campagna Social - 2023</h3>
+                    <p class="project-type">Social Media | Motion</p>
+                </a>
+
+                <a href="libro-arte.html" class="project-item" aria-label="Progetto: Libro d'Arte 2022" data-bg-image="path/to/your/art-book-image-2.jpg">
+                    <div class="project-visual" aria-hidden="true"></div>
+                    <h3 class="project-title">Libro d'Arte - 2022</h3>
+                    <p class="project-type">Editorial Design</p>
+                </a>
+
+                <a href="tipografia-sperimentale.html" class="project-item" aria-label="Progetto: Tipografia Sperimentale" data-bg-image="path/to/your/typography-image-2.jpg">
+                    <div class="project-visual" aria-hidden="true"></div>
+                    <h3 class="project-title">Tipografia Sperimentale</h3>
+                    <p class="project-type">Typeface Design</p>
+                </a>
+
+                <!-- ✅ NUOVO: Progetti aggiuntivi per l'effetto visivo -->
+                <a href="#" class="project-item" aria-label="Progetto: Packaging Eco" data-bg-image="path/to/your/packaging-image.jpg">
+                    <div class="project-visual" aria-hidden="true"></div>
+                    <h3 class="project-title">Packaging Eco - 2021</h3>
+                    <p class="project-type">Packaging | Sustainability</p>
+                </a>
+
+                <a href="#" class="project-item" aria-label="Progetto: Allestimento Mostra" data-bg-image="path/to/your/exhibition-image.jpg">
+                    <div class="project-visual" aria-hidden="true"></div>
+                    <h3 class="project-title">Allestimento Mostra - 2020</h3>
+                    <p class="project-type">Exhibition Design</p>
+                </a>
+
+                <a href="#" class="project-item" aria-label="Progetto: Sito Web E-commerce" data-bg-image="path/to/your/website-image.jpg">
+                    <div class="project-visual" aria-hidden="true"></div>
+                    <h3 class="project-title">Sito Web E-commerce</h3>
+                    <p class="project-type">UX/UI Design</p>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- ✅ MIGLIORAMENTO: Footer con copyright -->
+    <footer>
+        <p>&copy; 2025 Irene Gambuzzi. Tutti i diritti riservati.</p>
+    </footer>
+
+    <!-- Scripts GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
